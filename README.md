@@ -1,5 +1,9 @@
 # Portfolio Metrics
 
+## [Avaa seuranta](https://jaakkokar.github.io/portfolio-public-metrics/)
+
+Klikkaa **Avaa seuranta** nähdäksesi paperikokeen tuloskäyrän ja päivätilastot. Sivu aukeaa selaimessa ilman GitHub-tiliä.
+
 A standalone, public daily dashboard for a simulated paper experiment. Public repository: https://github.com/JaakkoKar/portfolio-public-metrics. It publishes only portfolio-level daily aggregates. There are no embedded results, demonstration observations, external fonts, analytics services or third-party JavaScript dependencies.
 
 The initial page waits for a verified publication. It does not substitute a flat curve or zero performance for missing information.
