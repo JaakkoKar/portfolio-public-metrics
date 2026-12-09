@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Portfolion julkinen päiväseuranta. Vain vahvistettujen päivien koostetut, simuloidut paperitulokset.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Portfolio Metrics — Päiväseuranta</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Portfolio Metrics, etusivu">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V15h5v10M14 25V7h5v18M23 25V11h4v14"/></svg>
+        <span>PORTFOLIO<span class="brand-secondary">METRICS</span></span>
+      </a>
+      <nav aria-label="Päänavigaatio"><a href="#coverage">Päivien kattavuus</a><a href="#principles">Julkaisuperiaate</a></nav>
+      <span class="paper-badge">SIMULOITU · VIIVEDATA</span>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">JULKINEN PÄIVÄSEURANTA</p>
+          <h1 id="page-title">Portfolio.<br><span>Päivä kerrallaan.</span></h1>
+          <p class="intro-copy">Viiveellisen paperikokeen koostetut tulokset. Uusi päivä julkaistaan vasta session sulkeuduttua ja tietojen tarkistuksen jälkeen.</p>
+        </div>
+        <aside class="publication">
+          <div class="status-line"><span class="status-dot" id="status-dot" aria-hidden="true"></span><p id="feed-status" role="status" aria-live="polite">Odottaa ensimmäistä julkaisua</p></div>
+          <dl><div><dt>Julkaisupäivä</dt><dd id="publication-date">—</dd></div><div><dt>Aineisto tarkastettu</dt><dd id="coverage-date">—</dd></div></dl>
+          <button class="text-button" id="refresh" type="button">Päivitä näkymä <span aria-hidden="true">↻</span></button>
+          <p class="refresh-note">Seuranta alkaa 9.12.2026. Päiväjulkaisu klo 17.00 New Yorkin aikaa; näkymän tarkistus 5 minuutin välein.</p>
+        </aside>
+      </section>
+
+      <div id="feed-notice" class="notice" role="status" hidden></div>
+
+      <section class="metric-strip" aria-label="Vahvistettujen päivien tunnusluvut">
+        <article class="metric metric-primary"><h2>Portfoliotulos</h2><p class="metric-value" id="net-r">—</p><p class="metric-note">Kumulatiivinen portfolio-R</p></article>
+        <article class="metric"><h2>Voittavien kauppojen osuus</h2><p class="metric-value" id="win-rate">—</p><p class="metric-note">Suljetut paperikaupat</p></article>
+        <article class="metric"><h2>Profit factor</h2><p class="metric-value" id="profit-factor">—</p><p class="metric-note">Portfolion painotettu R-tulos</p></article>
+        <article class="metric"><h2>Enimmäispudotus</h2><p class="metric-value" id="drawdown-r">—</p><p class="metric-note">Päivänlopun suljettu tulos · R</p></article>
+      </section>
+
+      <section class="performance-grid" aria-label="Tuloksen kehitys ja yhteenveto">
+        <article class="panel chart-panel" aria-labelledby="equity-heading">
+          <div class="panel-heading">
+            <div><p class="eyebrow">KEHITYS</p><h2 id="equity-heading">Kumulatiivinen paperitulos</h2></div>
+            <div class="segmented" role="group" aria-label="Kaavion yksikkö"><button type="button" class="active" data-basis="r" aria-pressed="true" disabled>Portfolio-R</button><button type="button" data-basis="usd" aria-pressed="false" disabled>Paperi-USD</button></div>
+          </div>
+          <p id="chart-period" class="panel-subtitle">Ensimmäistä vahvistettua päivää odotetaan.</p>
+          <div class="chart-stage" id="chart-stage">
+            <div class="empty-chart" id="empty-chart">
+              <svg viewBox="0 0 80 54" aria-hidden="true"><path d="M7 43h66M7 28h66M7 13h66M17 8v40M40 8v40M63 8v40"/><path d="M17 36h11m12-11h11m12-8h8" class="empty-accent"/></svg>
+              <h3 id="empty-title">Ei vielä julkaistuja tuloksia</h3>
+              <p id="empty-copy">Käyrä ilmestyy, kun ensimmäinen kokonainen päivä on vahvistettu. Puuttuva aineisto ei ole nollatuotto.</p>
+            </div>
+            <svg id="equity-chart" viewBox="0 0 960 360" role="img" aria-labelledby="svg-title svg-description" hidden><title id="svg-title">Kumulatiivinen paperitulos</title><desc id="svg-description"></desc><g id="chart-grid"></g><g id="chart-series"></g><g id="chart-labels"></g></svg>
+          </div>
+          <div class="chart-footer"><p><span class="line-key" aria-hidden="true"></span>Vain vahvistetut päivät. Tietoaukot katkaisevat viivan.</p><p id="chart-readout" aria-live="polite">Päiväkooste · ei päivänsisäistä seurantaa</p></div>
+        </article>
+
+        <aside class="panel summary-panel" aria-labelledby="summary-heading">
+          <p class="eyebrow">JULKAISTU YHTEENVETO</p>
+          <h2 id="summary-heading">Sama aineisto.<br>Selkeät rajat.</h2>
+          <dl class="summary-list">
+            <div><dt>Vahvistettuja päiviä</dt><dd id="summary-days">—</dd></div>
+            <div><dt>Suljettuja paperikauppoja</dt><dd id="summary-trades">—</dd></div>
+            <div><dt>Keskimääräinen kauppa-R</dt><dd id="average-trade">—</dd></div>
+            <div><dt>Suljettu paperitulos, USD</dt><dd id="net-usd">—</dd></div>
+            <div><dt>Päivänlopun maksimi-DD, USD</dt><dd id="drawdown-usd">—</dd></div>
+          </dl>
+          <p class="summary-footnote">Kauppa-R:n keskiarvo lasketaan ennen portfolio-painotusta. Dollariluku on simuloitujen suljettujen kauppojen summa, ei tilin arvo tai tuottoprosentti.</p>
+        </aside>
+      </section>
+
+      <section class="panel coverage-panel" id="coverage" aria-labelledby="coverage-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">AINEISTON KATTAVUUS</p><h2 id="coverage-heading">Jokaisen päivän tila näkyy</h2></div>
+          <p class="coverage-total" id="coverage-total">Ei julkaistua päiväaineistoa</p>
+        </div>
+        <div class="coverage-summary" id="coverage-summary" hidden>
+          <p><span class="coverage-key certified" aria-hidden="true">✓</span><strong id="certified-count">—</strong> vahvistettu</p>
+          <p><span class="coverage-key incomplete" aria-hidden="true">!</span><strong id="incomplete-count">—</strong> tarkistettava</p>
+          <p><span class="coverage-key missing" aria-hidden="true">–</span><strong id="missing-count">—</strong> puuttuva</p>
+        </div>
+        <div class="coverage-empty" id="coverage-empty">Päiväkohtainen kattavuus julkaistaan samassa koosteessa tulosten kanssa. Ennen ensimmäistä julkaisua kattavuutta ei oleteta.</div>
+        <div id="coverage-cells" class="coverage-cells" aria-label="Viimeisimpien päivien tilat"></div>
+        <p class="coverage-caption" id="coverage-caption" hidden>Viimeisimmät 60 julkaistua sessiopäivää. Vahvistus tarkoittaa aineiston teknistä täsmäytystä, ei todellisten täyttöjen tai sijoitustuoton auditointia.</p>
+        <div class="table-wrap" id="daily-table-wrap" hidden>
+          <table><caption class="sr-only">Julkaistut päiväkoosteet ja niiden tila</caption><thead><tr><th scope="col">Päivä</th><th scope="col">Tila</th><th scope="col" class="numeric">Päivän portfolio-R</th><th scope="col" class="numeric">Kumulatiivinen R</th></tr></thead><tbody id="daily-table"></tbody></table>
+        </div>
+        <button id="show-all" type="button" class="text-button table-button" hidden aria-expanded="false">Näytä kaikki päivät</button>
+      </section>
+
+      <section class="principles" id="principles" aria-labelledby="principles-heading">
+        <div><p class="eyebrow">JULKAISUPERIAATE</p><h2 id="principles-heading">Kooste on julkinen.<br>Kaupankäynnin yksityiskohdat eivät.</h2></div>
+        <div class="principle-copy">
+          <p>Julkaisu sisältää vain päiväkohtaiset portfoliokoosteet. Kauppakohtaisia aikoja, hintoja, positioita tai mallien sääntöjä ei julkaista.</p>
+          <p>Keskeneräinen tai puuttuva päivä merkitään näkyviin. Sille ei anneta nollatulosta eikä sitä sisällytetä tulosmittareihin. Julkaisu pysyy muuttumattomana päiväerien välillä. Mahdolliset aiempien päivien korjaukset näkyvät seuraavassa klo 17.00 New Yorkin aikaa julkaistavassa päiväerässä.</p>
+          <p>Kaikki luvut ovat viiveelliseen aineistoon perustuvan paperikokeen simuloituja tuloksia. Enimmäispudotus perustuu suljettuun päivänlopun tulokseen; se ei sisällä päivänsisäisiä arvonvaihteluita.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><p>PORTFOLIO METRICS</p><p>Automatisoitu päiväjulkaisu · Simuloitu paperikoe</p><a id="repository-link" hidden rel="noopener noreferrer">Julkinen lähdekoodi</a></footer>
+  </div>
+  <noscript><div class="noscript-note">Tämä päiväseuranta tarvitsee JavaScriptin julkisen koosteen näyttämiseen. Tuloksia ei ole upotettu sivuun.</div></noscript>
+</body>
+</html>
+
